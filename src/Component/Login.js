@@ -1,24 +1,39 @@
 import react from "react";
+import { useState } from "react"; 
 
 const Login = () => {
 
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+
+    async function submit() 
+    {
+
+      const formData = new FormData();
+  formData.append("Email", email);
+  formData.append("Password", password);
+
+         const response = await fetch('http://localhost:5000/login', {
+      method: 'POST',
+      body: formData
+    });
+
+    const data = await response.json();
+    console.log('Response:', data);
+    alert('Submitted!');
+    }
     return (
         <div>
             <form>
   <div className="form-group">
     <label for="exampleInputEmail1">Email address</label>
-    <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"/>
-    <small id="emailHelp" className="form-text text-muted">We'll never share your email with anyone else.</small>
+    <input type="text" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" onChange={(e) => {setEmail(e.target.value)}}/>
   </div>
   <div className="form-group">
     <label for="exampleInputPassword1">Password</label>
-    <input type="password" className="form-control" id="exampleInputPassword1"/>
+    <input type="password" className="form-control" id="exampleInputPassword1" onChange={(e) => {setPassword(e.target.value)}}/>
   </div>
-  <div className="form-group form-check">
-    <input type="checkbox" className="form-check-input" id="exampleCheck1"/>
-    <label className="form-check-label" for="exampleCheck1">Check me out</label>
-  </div>
-  <button type="submit" className="btn btn-primary">Submit</button>
+  <button type="Button" className="btn btn-primary" onClick={submit}>Submit</button>
 </form>
         </div>
     )
